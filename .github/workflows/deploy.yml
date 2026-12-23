@@ -1,0 +1,12 @@
+name: deploy
+on:
+  push:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh app/deploy.sh
+        env:
+          BILLING_KEY: ${{ secrets.BILLING_KEY }}
